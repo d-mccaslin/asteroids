@@ -3,7 +3,6 @@ import pygame
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
     def __init__(self, x, y, radius):
-        # we will be using this later
         if hasattr(self, "containers"):
             super().__init__(self.containers)
         else:
@@ -24,8 +23,8 @@ class CircleShape(pygame.sprite.Sprite):
     def checkCollision(self, circle_shape):
         distance = self.position.distance_to(circle_shape.position)
         total_radius = self.radius + circle_shape.radius
-        #print(f'{distance} <= {total_radius}')
         if distance <= total_radius:
             return True
         else:
             return False
+        
